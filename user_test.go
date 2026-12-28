@@ -31,3 +31,10 @@ func TestNewUser(t *testing.T) {
 		}
 	}
 }
+
+func TestUserGetStatusCounters(t *testing.T) {
+	u := &User{name: "demo", status: Downloading, filesFound: 3, filesProcessed: 2}
+	if got, want := u.GetStatus(), "demo - Downloading ( 2/3 )"; got != want {
+		t.Errorf("GetStatus() = %q, want %q", got, want)
+	}
+}

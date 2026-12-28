@@ -32,14 +32,16 @@ const (
 // User represents a tumblr user blog. It stores details that help
 // to download files efficiently.
 type User struct {
+	// Keep the atomic counters first for 64-bit alignment on 32-bit systems.
+	filesFound     uint64
+	filesProcessed uint64
+
 	name, tag     string
 	lastPostID    int64
 	highestPostID int64
 	status        UserAction
 
 	sync.RWMutex
-	filesFound     uint64
-	filesProcessed uint64
 
 	done        chan struct{}
 	fileChannel chan File
